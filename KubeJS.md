@@ -1,9 +1,8 @@
 Add reipces to the recipe type (`id = mbd2:blender`).
 ```javascript
 // server script
-
 ServerEvents.recipes((event) => {
-    // Change recipes here
+    // add recipes here
     event.recipes.mbd2.blender()
         // recipe id is optional, but we recommend to set a unique id
         .id("mbd2:recipe_id") 
