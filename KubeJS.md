@@ -8,6 +8,10 @@ ServerEvents.recipes((event) => {
         .id("mbd2:recipe_id") 
         // duration in tick
         .duration(400)
+        // hight priority will be handled first
+        .priority(-1)
+        // mark this recipe as a fuel recipe
+        .isFuel(true)
         // item
         .inputItems("minecraft:apple", "4x minecraft:oak_log")
         .outputItems("4x minecraft:apple")
