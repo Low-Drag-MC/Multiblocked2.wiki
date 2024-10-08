@@ -6,6 +6,7 @@ ServerEvents.recipes((event) => {
     event.recipes.mbd2.blender()
         // recipe id is optional, but we recommend to set a unique id
         .id("mbd2:recipe_id") 
+        // duration in tick
         .duration(400)
         // item
         .inputItems("minecraft:apple", "4x minecraft:oak_log")
@@ -57,5 +58,18 @@ ServerEvents.recipes((event) => {
         .uiName("input_tank", builder => builder
             .inputFluids("10x lava")
         )
+        // condtions
+        .dimension("minecraft:overworld") // dimension id
+        .biome("minecraft:plains") // biome id
+        .machineLevel(2) // min machine level
+        .positionY(-10, 64) // min y, max y
+        .raining(0.5, 1) // min level, max level
+        .thundering(0.5, 1) // min level, max level
+        .blocksInStructure(0, 100, "minecraft:stone") // min count, max count, blocks
+        // custom data
+        .addData("key", '{"temperature": 32}')
+        .addDataString("key", "value")
+        .addDataNumber("key", 32)
+        .addDataBoolean("key", true)
 })
 ```
