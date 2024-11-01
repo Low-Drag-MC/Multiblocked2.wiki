@@ -13,3 +13,6 @@ dependencies {
     implementation fg.deobf("com.lowdragmc.multiblocked2:Multiblocked2:{minecraft_version}-{latest_version}") { transitive = false }
 }
 ```
+
+# How to create/register machine?
+Multiblocked2 provides a Forge event for registries.
