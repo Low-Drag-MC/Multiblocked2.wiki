@@ -16,7 +16,7 @@ Because events will be posted to the Forge Event Handler as well. We wrap it wit
 This is an example of using it.
 ```javascript
 MBDMachineEvents.onOpenUI("mbd2:machine_id", e => {
-    let event = e.event; // NOTE! you have to use it to get the actually event instance.
+    let event = e.event; // NOTE! you have to use it to get the actual event instance.
     let machine = event.machine;
     let machienID = machine.getDefinition().id();
     console.log("Open UI!! id: " + machienID)
