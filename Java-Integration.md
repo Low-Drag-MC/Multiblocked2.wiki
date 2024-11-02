@@ -14,7 +14,7 @@ dependencies {
 }
 ```
 
-# How to create/register machines via Java Code?
+# Multiblocked2 Registry Event
 Multiblocked2 provides a Forge event ([`MBDRegistryEvent`](https://github.com/Low-Drag-MC/Multiblocked2/blob/1.20.1/src/main/java/com/lowdragmc/mbd2/common/event/MBDRegistryEvent.java)) for registries.
 
 ```java
@@ -39,3 +39,23 @@ public void modInit() {
 }
 ```
 
+## Register machines via Java Code
+Instead of place projecs files under the `.minecraft/assets/ldlib/mbd2/machine_type` directly, there are three ways to register machines via code.
+### 1. create machines via code, and register it.
+```java
+@SubscribeEvent
+public void onRegisterMachine(MBDRegistryEvent.Machine event) {
+    var renderer = new IModelRenderer(MBD2.id("block/pedestal"));
+    event.register(MBDMachineDefinition.builder()
+            .id(MBD2.id("test_machine"))
+                    .rootState(MachineState.builder()
+                            .name("base")
+                            .renderer(renderer)
+                            .shape(Shapes.block())
+                            .lightLevel(0)
+                            .build())
+            .blockProperties(ConfigBlockProperties.builder().build())
+            .itemProperties(ConfigItemProperties.builder().build())
+            .build());
+}
+```
