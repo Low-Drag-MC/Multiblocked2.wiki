@@ -40,8 +40,9 @@ public void modInit() {
 ```
 
 ## Register machines via Java Code
-Instead of place projecs files under the `.minecraft/assets/ldlib/mbd2/machine_type` directly, there are three ways to register machines via code.
-### 1. create machines via code, and register it.
+Instead of place projecs files under the `.minecraft/assets/ldlib/mbd2/machine_type` directly, there are two ways to register machines via code.
+
+### 1. Create and register machines via raw code
 ```java
 @SubscribeEvent
 public void onRegisterMachine(MBDRegistryEvent.Machine event) {
@@ -57,5 +58,17 @@ public void onRegisterMachine(MBDRegistryEvent.Machine event) {
             .blockProperties(ConfigBlockProperties.builder().build())
             .itemProperties(ConfigItemProperties.builder().build())
             .build());
+}
+```
+
+### 2. Register machine project files from your mod resource assets
+For example, you have such projects in your resource assets like this.
+
+<img width="280" alt="image" src="https://github.com/user-attachments/assets/6ba5b196-cb83-4055-9788-db9960e05644">
+
+```java
+@SubscribeEvent
+public void onRegisterMachine(MBDRegistryEvent.Machine event) {
+    event.registerFromResource(this.getClass(), "mbd2/machine/machine_project_file.sm");
 }
 ```
