@@ -29,6 +29,8 @@ public class MBDEvents {
     public void onRegisterRecipeType(MBDRegistryEvent.MBDRecipeType event) {
         System.out.println("Registering recipe type");
     }
+
+    // other events....
 }
 
 public void modInit() {
