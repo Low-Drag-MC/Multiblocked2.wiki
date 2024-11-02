@@ -14,5 +14,26 @@ dependencies {
 }
 ```
 
-# How to create/register machine?
-Multiblocked2 provides a Forge event for registries.
+# How to create/register machines via Java Code?
+Multiblocked2 provides a Forge event ([`MBDRegistryEvent`](https://github.com/Low-Drag-MC/Multiblocked2/blob/1.20.1/src/main/java/com/lowdragmc/mbd2/common/event/MBDRegistryEvent.java)) for registries.
+
+```java
+public class MBDEvents {
+
+    @SubscribeEvent
+    public void onRegisterMachine(MBDRegistryEvent.Machine event) {
+        System.out.println("Registering machine");
+    }
+
+    @SubscribeEvent
+    public void onRegisterRecipeType(MBDRegistryEvent.MBDRecipeType event) {
+        System.out.println("Registering recipe type");
+    }
+}
+
+public void modInit() {
+    IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    eventBus.register(new MBDEvents());
+}
+```
+
