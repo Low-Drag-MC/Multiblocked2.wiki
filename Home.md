@@ -1,1 +1,1 @@
-[Document Link](https://low-drag-mc.github.io/LowDragMC-Doc/)
+[Wiki Page](https://low-drag-mc.github.io/LowDragMC-Doc/)
